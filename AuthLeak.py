@@ -16,7 +16,7 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 import cryptocode
 
-TITLE_VER = "1.56"
+TITLE_VER = "1.60"
 GAME_ID = "SDGB"
 DOWNLOAD_SPEED_LIMIT_SINGLE = 10 * 1024 * 1024
 DOWNLOAD_SPEED_LIMIT_MULTI = 5 * 1024 * 1024
@@ -134,14 +134,14 @@ def get_serials() -> List[str]:
     return [decrypted]
 
 def extract_version_from_desc(desc: str, filename: str) -> str:
-    # 优先从文件名提取版本信息，生成类似 SDGB_1.56.00_20260520_1.55.01 的目录名
+    # 优先从文件名提取版本信息，生成类似 SDGB_1.60.00_20260520_1.60.01 的目录名
     base = Path(filename).stem
     m = re.match(r'^(\w+)_(\d+\.\d+\.\d+)_(\d{8})\d{6}_\d+_(.+)$', base)
     if m:
         game_id = m.group(1)
-        main_ver = m.group(2)          # 保留完整版本，如 1.56.00
+        main_ver = m.group(2)          # 保留完整版本，如 1.60.00
         date_str = m.group(3)          # 8位日期 20260520
-        target_ver = m.group(4)        # 目标版本 1.55.01
+        target_ver = m.group(4)        # 目标版本 1.60.01
         return f"{game_id}_{main_ver}_{date_str}_{target_ver}"
 
     # 原有 opt 匹配规则
